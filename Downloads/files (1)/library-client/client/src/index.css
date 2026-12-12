@@ -1,0 +1,28 @@
+:root { --paper:#eef1ee; --ink:#17221e; --field:#fff; --link:#1f4d3a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#121a17; --ink:#e6ece8; --field:#1d2824; --link:#9fd3b8; color-scheme:dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 'Atkinson Hyperlegible', sans-serif; }
+main { max-width:64rem; margin:auto; padding:1.5rem 1rem; }
+h1, h2 { font-family:Literata, serif; line-height:1.2; }
+a { color:var(--link); }
+input, select, button { font:inherit; color:inherit; background:var(--field); border:1px solid #6b7a73; border-radius:4px; padding:.5rem .75rem; }
+button:disabled { opacity:.4; }
+.controls { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; align-items:start; }
+.controls label { display:flex; flex-direction:column; gap:.25rem; }
+.search { flex:1 1 16rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(10rem, 1fr)); gap:1.25rem; }
+/* each card is a cloth-bound cover, coloured by genre */
+.cover { aspect-ratio:2/3; display:flex; flex-direction:column; justify-content:space-between; padding:1rem 1rem 1rem 1.5rem; border-radius:2px 8px 8px 2px; box-shadow:inset .6rem 0 rgb(0 0 0 / .25); overflow:hidden; overflow-wrap:anywhere; text-decoration:none; color:#fbf7ea; }
+.cover h2 { margin:0; font-size:1.2rem; }
+.cover p { margin:0; }
+.cloth-0 { background:#1f4d3a; } .cloth-1 { background:#6e2b35; }
+.cloth-2 { background:#243b66; } .cloth-3 { background:#6b5217; }
+.pager { display:flex; justify-content:center; align-items:center; gap:1rem; margin-top:2rem; }
+.detail { display:grid; grid-template-columns:minmax(10rem, 16rem) 1fr; gap:2rem; align-items:start; }
+.detail h1 { margin-top:0; }
+dt { font-weight:700; } dd { margin:0 0 .75rem; }
+.skeleton { background:#8a968f55; animation:pulse 1.2s ease-in-out infinite alternate; }
+.lines { height:12rem; }
+@keyframes pulse { to { opacity:.4; } }
+@media (max-width:34rem) { .detail { grid-template-columns:1fr; } .detail > .cover { max-width:14rem; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation:none; } }
